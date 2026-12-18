@@ -15,15 +15,15 @@ steps:
         docker buildx create --name builder --driver docker-container
         docker buildx inspect --bootstrap builder
 
-        LATEST_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:${_LATEST_TAG}"
-        IMAGE_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:${_IMAGE_TAG}"
+        LATEST_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/docker-repository/workspace:${_LATEST_TAG}"
+        IMAGE_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/docker-repository/workspace:${_IMAGE_TAG}"
 
         docker buildx build \
           --builder builder \
           -f ./Containerfile \
           --tag "$$IMAGE_TAG" \
           --tag "$$LATEST_TAG" \
-          --cache-from=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:cache \
-          --cache-to=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:cache,mode=max \
+          --cache-from=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/docker-repository/workspace:cache \
+          --cache-to=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/docker-repository/workspace:cache,mode=max \
           --push \
           .
