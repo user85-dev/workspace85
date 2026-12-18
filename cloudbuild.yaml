@@ -20,6 +20,7 @@ steps:
 
         docker buildx build \
           --builder builder \
+          -f ./Containerfile \
           --tag "$$IMAGE_TAG" \
           --tag "$$LATEST_TAG" \
           --cache-from=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:cache \
