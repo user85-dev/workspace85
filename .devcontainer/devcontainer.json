@@ -1,6 +1,6 @@
 {
   "name": "workspace85",
-  "image": "us-west2-docker.pkg.dev/nomor-224005/u85/workspace:latest",
+  "image": "ghcr.io/user85-dev/workspace85:latest",
   "remoteUser": "u85",
   "overrideCommand": false,
   "customizations": {
