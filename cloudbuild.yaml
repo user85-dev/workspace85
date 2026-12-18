@@ -1,37 +1,25 @@
 substitutions:
   _REGION: "us-west2"
-  _CLUSTER_NAME: ng-us-cluster-2
-  _CLUSTER_LOCATION: us-west2-a
   _IMAGE_TAG: $SHORT_SHA
   _LATEST_TAG: "latest"
 
 steps:
   - name: gcr.io/cloud-builders/docker
-    id: prepare-buildx
-    entrypoint: bash
-    args:
-      - -c
-      - |
-        set -e
-        docker buildx create --name build-uat --driver docker-container || true
-        docker buildx inspect --bootstrap build-uat
-
-  - name: gcr.io/cloud-builders/docker
     id: build
-    waitFor: ["prepare-buildx"]
     entrypoint: bash
-    env:
-      - DOCKER_BUILDKIT=1
     args:
       - -c
       - |
         set -e
+
+        docker buildx create --name builder --driver docker-container
+        docker buildx inspect --bootstrap builder
 
         LATEST_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:${_LATEST_TAG}"
         IMAGE_TAG="$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:${_IMAGE_TAG}"
 
         docker buildx build \
-          --builder build-uat \
+          --builder builder \
           --tag "$$IMAGE_TAG" \
           --tag "$$LATEST_TAG" \
           --cache-from=type=registry,ref=$_REGION-docker.pkg.dev/$PROJECT_ID/u85/workspace:cache \
