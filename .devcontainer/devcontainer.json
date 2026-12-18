@@ -1,0 +1,18 @@
+{
+  "name": "workspace85",
+  "image": "us-west2-docker.pkg.dev/nomor-224005/u85/workspace:latest",
+  "remoteUser": "u85",
+  "overrideCommand": false,
+  "customizations": {
+    "coder": {
+      "autoStart": true,
+      "displayApps": {
+        "web_terminal": true,
+        "ssh_helper": true,
+        "port_forwarding_helper": true,
+        "vscode": true,
+        "vscode_insiders": false
+      }
+    }
+  }
+}
